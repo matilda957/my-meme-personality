@@ -871,13 +871,22 @@ function drawRadar(data, color) {
 }
 
 /* ─────────────────────────────────────
-   11. SHARE SCREEN
+   11. SHARE SCREEN (生成长图版)
 ───────────────────────────────────── */
 function showShareScreen() {
-  const name = Object.keys(PERSONALITIES).find(k => PERSONALITIES[k] === state.result);
-  $('share-preview-img').src = state.result.poster;
-  $('share-preview-name').textContent = name;
+  const shareImg = $('share-preview-img');
+  
+  if (state.result && state.result.poster) {
+    // 还原为最稳定的方案：直接使用现成的人格海报图片
+    shareImg.src = state.result.poster;
+    shareImg.style.height = 'auto';
+    shareImg.style.maxHeight = '70vh'; 
+    shareImg.style.objectFit = 'contain';
+    shareImg.style.display = 'block';
+  }
+  
   showScreen('share');
+  showToast('📥 长按保存你的专属档案卡');
 }
 
 /* ─────────────────────────────────────

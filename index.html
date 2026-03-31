@@ -202,62 +202,64 @@
   <div id="screen-detail" class="screen">
     <div class="detail-header-bg" id="detail-header-bg"></div>
     <div class="detail-scroll-area">
-      <div class="detail-hero">
-        <button id="btn-detail-back" class="btn-back btn-back-dark" aria-label="返回结果">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M15 18L9 12L15 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <div class="detail-badge">🏛️ 迷因人格研究所</div>
-        <div class="detail-number" id="detail-number">No.001</div>
-        <div class="detail-name-big" id="detail-name-big">快乐小狗</div>
-        <div class="detail-tagline" id="detail-tagline">看上去情绪稳定，其实早就麻了</div>
-        <div class="detail-mbti-tag" id="detail-mbti-tag">ENFP 型</div>
+      <!-- 截图区域开始 -->
+      <div id="detail-capture-box">
+        <div class="detail-hero">
+          <div class="detail-badge">🏛️ 迷因人格研究所</div>
+          <div class="detail-number" id="detail-number">No.001</div>
+          <div class="detail-name-big" id="detail-name-big">快乐小狗</div>
+          <div class="detail-tagline" id="detail-tagline">看上去情绪稳定，其实早就麻了</div>
+          <div class="detail-mbti-tag" id="detail-mbti-tag">ENFP 型</div>
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-poster-small-wrap">
+            <img src="" alt="人格卡片" class="detail-poster-small" id="detail-poster-small" />
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-title">🧬 研究所档案</div>
+            <div class="detail-desc" id="detail-desc">人格描述</div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-title">✨ 核心属性</div>
+            <div class="detail-traits" id="detail-traits"></div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-title">📊 迷因维度雷达</div>
+            <div class="detail-radar-wrap">
+              <canvas id="radar-chart" width="280" height="280"></canvas>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-title">👾 迷因观测行为</div>
+            <div class="detail-behaviors" id="detail-behaviors"></div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-title">✨ 我的迷因语录</div>
+            <div class="detail-quote" id="detail-quote"></div>
+          </div>
+        </div>
       </div>
+      <!-- 截图区域结束 -->
 
-      <div class="detail-body">
-        <div class="detail-poster-small-wrap">
-          <img src="" alt="人格卡片" class="detail-poster-small" id="detail-poster-small" />
-        </div>
+      <button id="btn-detail-back" class="btn-back btn-back-dark" aria-label="返回结果">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
 
-        <div class="detail-section">
-          <div class="detail-section-title">🧬 研究所档案</div>
-          <div class="detail-desc" id="detail-desc">人格描述</div>
-        </div>
-
-        <div class="detail-section">
-          <div class="detail-section-title">✨ 核心属性</div>
-          <div class="detail-traits" id="detail-traits"></div>
-        </div>
-
-        <div class="detail-section">
-          <div class="detail-section-title">📊 迷因维度雷达</div>
-          <div class="detail-radar-wrap">
-            <canvas id="radar-chart" width="280" height="280"></canvas>
-          </div>
-        </div>
-
-        <!-- 新增：迷因观测行为 -->
-        <div class="detail-section">
-          <div class="detail-section-title">👾 迷因观测行为</div>
-          <div class="detail-behaviors" id="detail-behaviors">
-            <!-- 动态插入 -->
-          </div>
-        </div>
-
-        <div class="detail-section">
-          <div class="detail-section-title">✨ 我的迷因语录</div>
-          <div class="detail-quote" id="detail-quote"></div>
-        </div>
-
-        <div class="detail-actions">
-          <button id="btn-share-detail" class="btn-primary" aria-label="分享人格档案">
-            <span>分享我的档案卡</span>
-          </button>
-          <button id="btn-reset-detail" class="btn-reset-link" aria-label="重新测试">
-            <span>重新开始测试 →</span>
-          </button>
-        </div>
+      <div class="detail-actions">
+        <button id="btn-share-detail" class="btn-primary" aria-label="分享人格档案">
+          <span>分享我的档案卡</span>
+        </button>
+        <button id="btn-reset-detail" class="btn-reset-link" aria-label="重新测试">
+          <span>重新开始测试 →</span>
+        </button>
       </div>
     </div>
   </div>
@@ -271,40 +273,23 @@
       <div class="share-close-area">
         <button id="btn-share-close" class="btn-icon-close" aria-label="关闭分享">✕</button>
       </div>
-      <div class="share-title">分享到朋友圈</div>
-      <div class="share-subtitle">让好友也来测测自己的迷因人格～</div>
+      <div class="share-title">分享存档</div>
+      <div class="share-subtitle">长按下方长图即可直接保存</div>
 
-      <div class="share-card-preview">
-        <img src="" alt="分享卡片" class="share-preview-img" id="share-preview-img" />
-        <div class="share-preview-info">
-          <div class="share-preview-name" id="share-preview-name">快乐小狗</div>
-          <div class="share-preview-slogan">我是迷因人格研究所鉴定的→</div>
-          <div class="share-preview-url">madbti.lab</div>
-        </div>
-      </div>
-
-      <div class="share-steps">
-        <div class="share-step">
-          <div class="step-num">1</div>
-          <div class="step-text">长按图片保存到相册</div>
-        </div>
-        <div class="share-step">
-          <div class="step-num">2</div>
-          <div class="step-text">打开微信/朋友圈发布</div>
-        </div>
-        <div class="share-step">
-          <div class="step-num">3</div>
-          <div class="step-text">邀请好友扫码参与</div>
-        </div>
-      </div>
-
-      <div class="share-qr">
-        <div class="share-qr-box">
-          <div class="qr-placeholder">
-            <div class="qr-pattern"></div>
+      <div class="share-poster-window">
+        <div class="share-poster-canvas-wrap">
+          <img src="" alt="生成的长图" class="share-preview-img" id="share-preview-img" />
+          <div class="save-tip-overlay">
+            <span class="save-icon">📥</span>
+            <span>长按保存长图</span>
           </div>
         </div>
-        <span class="share-qr-label">扫码参与测试</span>
+      </div>
+
+      <div class="share-footer-steps">
+        <div class="share-step-mini">1. 长按保存</div>
+        <div class="share-step-mini">2. 分享到朋友圈</div>
+        <div class="share-step-mini">3. 邀请好友扫码</div>
       </div>
 
       <button id="btn-share-done" class="btn-primary" aria-label="完成分享">
@@ -316,6 +301,8 @@
   <!-- Toast 提示 -->
   <div id="toast" class="toast" aria-live="polite"></div>
 
+  <!-- 实现 HTML 转 Canvas 截图的长图生成库 -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

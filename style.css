@@ -1114,7 +1114,7 @@ html, body {
 }
 
 .detail-section {
-  margin-bottom: 40px;
+  margin-bottom: 22px; /* 缩减区块间距 */
 }
 
 .detail-section-title {
@@ -1237,11 +1237,25 @@ html, body {
   font-family: Georgia, serif;
 }
 
+.detail-section:last-of-type {
+  margin-bottom: 5px; /* 让最后一个区块（语录）的屁股更紧凑 */
+}
+
 .detail-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 12px;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  margin-top: 10px;
+  padding-bottom: 24px;
+}
+
+.detail-actions .btn-primary, 
+.detail-actions .btn-reset-link {
+  width: 75%; /* 保持轻盈宽度 */
+  max-width: 280px;
 }
 
 /* ================================================
@@ -1297,108 +1311,80 @@ html, body {
   margin-top: -12px;
 }
 
-.share-card-preview {
+.share-poster-window {
   width: 100%;
-  background: rgba(255,255,255,0.1);
-  border: 1.5px solid rgba(255,255,255,0.2);
-  border-radius: var(--radius);
-  padding: 14px;
-  display: flex;
-  gap: 14px;
-  align-items: center;
-}
-.share-preview-img {
-  width: 64px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 10px;
-  flex-shrink: 0;
-}
-.share-preview-name {
-  font-size: 17px;
-  font-weight: 900;
-  color: white;
-}
-.share-preview-slogan {
-  font-size: 12px;
-  color: rgba(255,255,255,0.65);
-  margin: 4px 0;
-}
-.share-preview-url {
-  font-size: 11px;
-  color: var(--yellow);
-  font-weight: 700;
-}
-
-.share-steps {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.share-step {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: rgba(255,255,255,0.07);
-  border-radius: var(--radius);
-  padding: 12px 16px;
-}
-.step-num {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--dark);
-  font-weight: 900;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.step-text {
-  color: rgba(255,255,255,0.85);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.share-qr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.share-qr-box {
-  width: 80px;
-  height: 80px;
+  flex: 1;
+  max-height: 60vh;
   background: white;
-  border-radius: 12px;
-  padding: 8px;
+  border-radius: var(--radius);
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.1);
+  -webkit-overflow-scrolling: touch;
+}
+
+.share-poster-canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.share-preview-img {
+  width: 100%;
+  height: auto !important;
+  display: block;
+  z-index: 1;
+  pointer-events: all !important; /* 关键：确保手机端可以长按保存 */
+  -webkit-touch-callout: default !important;
+}
+
+.save-tip-overlay {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 12px 20px;
+  border-radius: 99px;
+  color: white;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0;
+  animation: tipFadeInOut 3s infinite;
+  z-index: 10;
+  white-space: nowrap;
 }
-.qr-placeholder {
+
+@keyframes tipFadeInOut {
+  0%, 100% { opacity: 0; transform: translate(-50%, -30%); }
+  30%, 70% { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.share-footer-steps {
+  display: flex;
+  justify-content: space-around;
   width: 100%;
-  height: 100%;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      #1A1A2E 0px, #1A1A2E 4px,
-      white 4px, white 8px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #1A1A2E 0px, #1A1A2E 4px,
-      white 4px, white 8px
-    );
-  background-blend-mode: multiply;
-  border-radius: 4px;
+  padding: 0 10px;
 }
-.share-qr-label {
+
+.share-step-mini {
   font-size: 11px;
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.share-content .btn-primary {
+  margin-top: 10px;
+}
+
+/* 截图时隐藏干扰元素 */
+.detail-actions, .btn-back-dark {
+  transition: opacity 0.3s;
 }
 
 /* ================================================
