@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="迷因人格研究所：8道题测出你的MBTI迷因人格，看看你是快乐小狗还是高冷猫猫？" />
+  <title>迷因人格研究所 · MBTI迷因测试</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- 背景音乐与控制按钮 -->
+  <audio id="bgm" src="banzou.mp3" loop autoplay preload="auto"></audio>
+  <audio id="sound-bubble" src="bubble.wav" preload="auto"></audio>
+  <audio id="sound-scan" src="saomiao.wav" preload="auto"></audio>
+  <div id="music-toggle" class="music-toggle-btn" aria-label="切换背景音乐">
+    <svg viewBox="0 0 24 24" id="icon-music-playing">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="white"/>
+    </svg>
+  </div>
+
+  <!-- ======================================
+       SCREEN 1: 首页封面进入页
+  ====================================== -->
+  <div id="screen-cover" class="screen active">
+    <div class="cover-bg" style="background-image: url('image/封面.jpg')"></div>
+    
+    <div class="cover-content">
+      <!-- 极简引导按钮：红色胶囊按钮 + 下方说明小字 -->
+      <div class="cover-enter-btn-wrap">
+        <div class="enter-capsule">点击测试 →</div>
+        <div class="cover-footer-text">迷因人格研究所出品</div>
+      </div>
+    </div>
+    <button id="btn-cover-enter" class="cover-hitarea" aria-label="进入测试"></button>
+  </div>
+
+  <!-- ======================================
+       SCREEN 2: 测试说明页
+  ====================================== -->
+  <div id="screen-intro" class="screen">
+    <!-- 原始黑板背景，不带遮罩 -->
+    <div class="intro-bg board-bg" style="background-image: url('image/介绍页背景.jpg')"></div>
+    
+    <div class="page-content chat-content">
+      <!-- 移除冗余的抬头文字 -->
+      <div class="chat-bubbles-wrap">
+        <div class="chat-bubbles" id="chat-bubbles">
+          <!-- 动态插入每一句话的气泡 -->
+        </div>
+      </div>
+
+      <!-- 引导用户点击切换的浮动按钮：圆形图标 + 下方小字 -->
+      <div id="intro-next-btn" class="intro-next-guide">
+        <div class="next-btn-icon-wrap">
+          <svg class="tap-icon" viewBox="0 0 24 24">
+            <circle class="ring" cx="12" cy="12" r="10" />
+            <circle class="dot" cx="12" cy="12" r="4" />
+          </svg>
+        </div>
+        <div class="next-label">点击继续</div>
+      </div>
+
+      <div class="intro-footer-fixed">
+        <button id="btn-intro-start" class="btn-primary glowing-start-btn" aria-label="开始测试">
+          <span>开始检测我的迷因人格</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================
+       SCREEN 3: 答题页面（动态切换）
+  ====================================== -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-bg-layer" id="quiz-bg"></div>
+    <div class="quiz-dim-layer"></div>
+
+    <!-- 顶部：返回 + 居中进度 -->
+    <div class="quiz-header">
+      <button id="btn-quiz-back" class="btn-back" aria-label="返回上一题">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="quiz-progress-center">
+        <span class="quiz-progress-label" id="quiz-progress-text">第 <strong>1</strong> 题 / 共 <strong>8</strong> 题</span>
+      </div>
+      <div class="quiz-header-spacer"></div>
+    </div>
+
+    <!-- 进度条 -->
+    <div class="quiz-progress-bar-wrap">
+      <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+    </div>
+
+    <div class="quiz-body">
+      <!-- 题目 -->
+      <div class="quiz-content">
+        <div class="quiz-question" id="quiz-question">题目内容</div>
+      </div>
+
+      <!-- 气泡选项：全部左对齐 -->
+      <div class="quiz-options" id="quiz-options">
+        <button class="option-btn bubble-btn bubble-a" id="option-a" data-choice="A">
+          <span class="bubble-label">A.</span>
+          <span class="option-text" id="option-a-text">选项A</span>
+        </button>
+        <button class="option-btn bubble-btn bubble-b" id="option-b" data-choice="B">
+          <span class="bubble-label">B.</span>
+          <span class="option-text" id="option-b-text">选项B</span>
+        </button>
+        <button class="option-btn bubble-btn bubble-c" id="option-c" data-choice="C">
+          <span class="bubble-label">C.</span>
+          <span class="option-text" id="option-c-text">选项C</span>
+        </button>
+        <button class="option-btn bubble-btn bubble-d" id="option-d" data-choice="D">
+          <span class="bubble-label">D.</span>
+          <span class="option-text" id="option-d-text">选项D</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================
+       SCREEN 4: 昵称输入页（新增过渡）
+  ====================================== -->
+  <div id="screen-nickname" class="screen">
+    <div class="nickname-bg-dark"></div>
+    <div class="nickname-content">
+      <h2 class="nickname-title">恭喜！到最后一步了哦~</h2>
+      
+      <div class="nickname-input-area">
+        <div class="nickname-input-group">
+          <input type="text" id="input-nickname" placeholder="请输入你的昵称" maxlength="10" autocomplete="off" />
+        </div>
+      </div>
+      
+      <div class="nickname-footer">
+        <button id="btn-generate-result" class="btn-round-red" aria-label="生成结果">
+          <span class="btn-text">生成<br/>结果</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================
+       SCREEN 5: 人格解析过程页（仪式感核心）
+  ====================================== -->
+  <div id="screen-parsing" class="screen">
+    <div class="parsing-bg-dark"></div>
+    <div class="parsing-content">
+      <div class="parsing-header">
+        <div class="parsing-status">正在解析你的迷因人格…</div>
+        <div class="parsing-user" id="parsing-user-name">@昵称</div>
+      </div>
+      
+      <!-- 此处动态插入逐条出现的分析语句 -->
+      <div class="parsing-lines" id="parsing-lines"></div>
+      
+      <div class="parsing-footer">
+        <div class="parsing-progress-bar-wrap">
+          <div class="parsing-progress-fill" id="parsing-bar"></div>
+        </div>
+        <div class="parsing-percentage" id="parsing-percent">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================
+       SCREEN 6: 结果海报展示页
+  ====================================== -->
+  <div id="screen-result" class="screen">
+
+    <div class="result-bg" id="result-bg"></div>
+    <div class="result-overlay"></div>
+    <div class="result-content">
+      <div class="result-eyebrow">🎉 档案已生成</div>
+      <div class="result-card-wrap">
+        <img src="" alt="人格海报" class="result-poster" id="result-poster" />
+        <div class="result-shine"></div>
+      </div>
+      <div class="result-name" id="result-name">快乐小狗</div>
+      <div class="result-actions">
+        <button id="btn-view-detail" class="btn-primary" aria-label="查看人格档案">
+          <span>查看我的档案</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button id="btn-share-result" class="btn-ghost" aria-label="分享结果">
+          <span>📤 分享给好友</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================
+       SCREEN 6: 人格档案详情页
+  ====================================== -->
+  <div id="screen-detail" class="screen">
+    <div class="detail-header-bg" id="detail-header-bg"></div>
+    <div class="detail-scroll-area">
+      <div class="detail-hero">
+        <button id="btn-detail-back" class="btn-back btn-back-dark" aria-label="返回结果">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="detail-badge">🏛️ 迷因人格研究所</div>
+        <div class="detail-number" id="detail-number">No.001</div>
+        <div class="detail-name-big" id="detail-name-big">快乐小狗</div>
+        <div class="detail-tagline" id="detail-tagline">看上去情绪稳定，其实早就麻了</div>
+        <div class="detail-mbti-tag" id="detail-mbti-tag">ENFP 型</div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-poster-small-wrap">
+          <img src="" alt="人格卡片" class="detail-poster-small" id="detail-poster-small" />
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-title">🧬 研究所档案</div>
+          <div class="detail-desc" id="detail-desc">人格描述</div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-title">✨ 核心属性</div>
+          <div class="detail-traits" id="detail-traits"></div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-title">📊 迷因维度雷达</div>
+          <div class="detail-radar-wrap">
+            <canvas id="radar-chart" width="280" height="280"></canvas>
+          </div>
+        </div>
+
+        <!-- 新增：迷因观测行为 -->
+        <div class="detail-section">
+          <div class="detail-section-title">👾 迷因观测行为</div>
+          <div class="detail-behaviors" id="detail-behaviors">
+            <!-- 动态插入 -->
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-title">✨ 我的迷因语录</div>
+          <div class="detail-quote" id="detail-quote"></div>
+        </div>
+
+        <div class="detail-actions">
+          <button id="btn-share-detail" class="btn-primary" aria-label="分享人格档案">
+            <span>分享我的档案卡</span>
+          </button>
+          <button id="btn-reset-detail" class="btn-reset-link" aria-label="重新测试">
+            <span>重新开始测试 →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================
+       SCREEN 7: 分享引导页
+  ====================================== -->
+  <div id="screen-share" class="screen">
+    <div class="share-bg"></div>
+    <div class="share-content">
+      <div class="share-close-area">
+        <button id="btn-share-close" class="btn-icon-close" aria-label="关闭分享">✕</button>
+      </div>
+      <div class="share-title">分享到朋友圈</div>
+      <div class="share-subtitle">让好友也来测测自己的迷因人格～</div>
+
+      <div class="share-card-preview">
+        <img src="" alt="分享卡片" class="share-preview-img" id="share-preview-img" />
+        <div class="share-preview-info">
+          <div class="share-preview-name" id="share-preview-name">快乐小狗</div>
+          <div class="share-preview-slogan">我是迷因人格研究所鉴定的→</div>
+          <div class="share-preview-url">madbti.lab</div>
+        </div>
+      </div>
+
+      <div class="share-steps">
+        <div class="share-step">
+          <div class="step-num">1</div>
+          <div class="step-text">长按图片保存到相册</div>
+        </div>
+        <div class="share-step">
+          <div class="step-num">2</div>
+          <div class="step-text">打开微信/朋友圈发布</div>
+        </div>
+        <div class="share-step">
+          <div class="step-num">3</div>
+          <div class="step-text">邀请好友扫码参与</div>
+        </div>
+      </div>
+
+      <div class="share-qr">
+        <div class="share-qr-box">
+          <div class="qr-placeholder">
+            <div class="qr-pattern"></div>
+          </div>
+        </div>
+        <span class="share-qr-label">扫码参与测试</span>
+      </div>
+
+      <button id="btn-share-done" class="btn-primary" aria-label="完成分享">
+        <span>完成 ✓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
